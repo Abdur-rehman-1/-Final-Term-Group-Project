@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air University CT Department</title>
+    <link rel="icon" type="image/x-icon" href="air-university-logo-1.png">
+
+    <style>
+     * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+     }
+     nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        min-height: 76px;
+        padding: 10px clamp(20px, 6vw, 88px);
+        background-color: #05153b;
+        box-shadow: 0 3px 12px rgb(5 21 59 / 18%);
+         position: sticky;
+        top: 0;
+        z-index: 1000; 
+     }
+     .logo {
+        display: block;
+        width: 54px;
+        height: 54px;
+        object-fit: contain;
+        flex: 0 0 auto;
+     }
+     .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(20px, 3vw, 42px);
+     }
+     .nav-links a {
+        position: relative;
+        padding: 10px 0;
+        color: #fff;
+        font: 500 15px/1.3 Arial, sans-serif;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+     }
+     .nav-links a::after {
+        position: absolute;
+        right: 0;
+        bottom: 3px;
+        left: 0;
+        height: 2px;
+        background-color: #ffcc00;
+        content: "";
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s ease;
+     }
+     .nav-links a:hover,
+     .nav-links a:focus-visible {
+        color: #ffcc00;
+     }
+     .nav-links a:hover::after,
+     .nav-links a:focus-visible::after {
+        transform: scaleX(1);
+     }
+     .nav-links a:focus-visible {
+        outline: 2px solid #ffcc00;
+        outline-offset: 5px;
+     }
+     @media (max-width: 640px) {
+        nav {
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px 16px;
+        }
+        .logo {
+            width: 46px;
+            height: 46px;
+        }
+        .nav-links {
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px 22px;
+        }
+        .nav-links a {
+            font-size: 14px;
+        }
+     }
+    .hero {
+        position: relative;
+        display: flex;
+        min-height: 680px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 28px;
+        overflow: hidden;
+        padding: 48px clamp(24px, 8vw, 120px);
+        background: url("WhatsApp Image 2026-12-15 at 2.05.55 AM.jpeg") center / cover no-repeat;
+        color: #fff;
+    }
+    .hero::before {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgb(5 21 59 / 68%), rgb(5 21 59 / 48%));
+        content: "";
+    }
+    .hero h2,
+    .hero p {
+        position: relative;
+        z-index: 1;
+        font-family: 'Times New Roman', Times, serif;
+        text-shadow: 0 2px 6px rgb(0 0 0 / 55%);
+    }
+    .hero h2 {
+        max-width: 900px;
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1.15;
+    }
+    .hero p {
+        max-width: 760px;
+        font-size: clamp(20px, 2.4vw, 24px);
+        line-height: 1.6;
+        margin-top: 8px;
+    }
+    .text-hero {
+        position: relative;
+        z-index: 1;
+        max-width: 700px;
+    }
+    .hero-buttons {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 36px;
+    }
+    .hero-buttons a {
+        display: inline-flex;
+        min-width: 243px;
+        min-height: 78px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 18px 24px;
+        font: 600 20px/1.2 Arial, sans-serif;
+        text-decoration: none;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-secondary {
+        border: 1px solid rgb(255 255 255 / 75%);
+        color: #fff;
+    }
+    .btn-primary {
+        border: 1px solid #c9aa39;
+        background-color: #c9aa39;
+        color: #fff;
+    }
+    .hero-buttons a::after {
+        content: "→";
+        font-size: 26px;
+        font-weight: 400;
+        transition: transform 0.2s ease;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+        border-color: #dfc35c;
+        background-color: #dfc35c;
+    }
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+        border-color: #fff;
+        background-color: rgb(255 255 255 / 12%);
+    }
+    .hero-buttons a:hover::after,
+    .hero-buttons a:focus-visible::after {
+        transform: translateX(4px);
+    }
+    .hero-buttons a:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 4px;
+    }
+    @media (max-width: 600px) {
+        .hero-buttons {
+            width: 100%;
+            flex-direction: column;
+            gap: 14px;
+        }
+    }
+        .hero-buttons a {
+            width: min(100%, 280px);
+        }
+.course-cards {
+    padding: 64px clamp(20px, 8vw, 120px);
+}
+
+.title {
+    width: fit-content;
+    margin: 0 auto 48px;
+    padding-bottom: 12px;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+    color: #05153b;
+    text-align: center;
+    border-bottom: 1px solid #dfc35c;
+    border-radius: 10px;
+    border-top: 1px solid #dfc35c;
+    padding: 10px 12px;
+}
+
+.courses {
+    display: flex;
+    flex-direction: column;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+.course-card {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: clamp(24px, 5vw, 64px);
+    padding: 40px 0;
+    border-bottom: 1px solid rgb(5 21 59 / 12%);
+}
+
+.course-card:last-child {
+    border-bottom: none;
+}
+
+.course-card img {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.course-card h3 {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0 0 12px;
+    font-size: clamp(22px, 2.5vw, 28px);
+    font-weight: 600;
+    color: #05153b;
+}
+
+.course-card h3::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 10px;
+    background: #dfc35c;
+}
+
+.course-card p {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgb(5 21 59 / 80%);
+}
+
+
+.course-card a,
+.course-card button {
+    grid-column: 2;
+    grid-row: 4;
+    justify-self: start;
+    margin-top: 20px;
+}
+
+.course-card:nth-child(even) {
+    grid-template-columns: 7fr 5fr;
+}
+
+.course-card:nth-child(even) img {
+    grid-column: 2;
+}
+
+.course-card:nth-child(even) :is(h3, p, a, button) {
+    grid-column: 1;
+}
+
+@media (max-width: 700px) {
+    .course-card,
+    .course-card:nth-child(even) {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 32px 0;
+    }
+
+    .course-card img {
+        height: 200px;
+    }
+
+    .course-card a,
+    .course-card button {
+        align-self: flex-start;
+        margin-top: 8px;
+    }
+}
+.faculty-members {
+    padding: 64px clamp(20px, 8vw, 120px);
+}
+
+.faculty-members .title {
+    width: fit-content;
+    margin: 0 auto 32px;
+    padding-bottom: 12px;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+    color: #05153b;
+    text-align: center;
+   
+}
+
+
+.members {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 5vw, 56px);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 0;
+    border-bottom: 1px solid rgb(5 21 59 / 12%);
+}
+
+.members:last-child {
+    border-bottom: none;
+}
+
+.members:nth-of-type(odd) {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+.members img {
+    flex-shrink: 0;
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 50%;
+    border: 4px solid #dfc35c;
+    padding: 4px;
+}
+
+.members p {
+    flex: 1;
+    margin: 0;
+    font-size: clamp(18px, 2.2vw, 22px);
+    font-weight: 600;
+    line-height: 1.6;
+    color: #05153b;
+}
+
+@media (max-width: 600px) {
+    .members,
+    .members:nth-of-type(odd) {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .members img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .members p {
+        flex: none;
+    }
+
+    
+}
+.inquiry {
+    padding: 64px clamp(20px, 8vw, 120px);
+}
+
+.section-title {
+    width: fit-content;
+    margin: 0 auto 40px;
+    padding-bottom: 12px;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+    color: #05153b;
+    text-align: center;
+    border-bottom: 3px solid #dfc35c;
+}
+
+.inquiry-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-weight: 600;
+    color: #05153b;
+}
+
+.field input,
+.field select,
+.field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: #05153b;
+    background: #fff;
+    border: 1px solid rgb(5 21 59 / 25%);
+    border-radius: 8px;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: 2px solid #dfc35c;
+    border-color: #05153b;
+}
+
+.inquiry-form button {
+    justify-self: center;
+    padding: 12px 48px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: #05153b;
+    border: 2px solid #05153b;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.inquiry-form button:hover {
+    color: #05153b;
+    background: #dfc35c;
+    border-color: #dfc35c;
+}
+
+.footer {
+    padding: 40px 20px 24px;
+    text-align: center;
+    color: #fff;
+    background: #05153b;
+    border-top: 4px solid #dfc35c;
+}
+
+.footer h3 {
+    margin: 0 0 16px;
+    font-size: 22px;
+    color: #dfc35c;
+}
+
+.footer p {
+    margin: 6px 0;
+}
+
+.footer a {
+    color: #fff;
+}
+
+.footer .copyright {
+    margin-top: 24px;
+    padding-top: 16px;
+    font-size: 14px;
+    border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+@media (max-width: 600px) {
+    .inquiry-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+<body>
+ 
+    <header>
+        <nav aria-label="Main navigation">
+            <img src="air-university-logo-1.png" alt="Air University Logo" class="logo">
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#course-cards">Academic Programs</a>
+                <a href="#faculty-members">Faculty</a>
+                <a href="#inquiry">Admissions inquiry</a>
+            </div>
+        </nav>
+      
+        <div class="hero" id="hero">
+
+        <div class="text-hero">
+            <h2>Welcome to Air University Creative Technologies Department</h2>
+            <p>Empowering future software engineers, AI innovators, and technology leaders through knowledge, creativity, and innovation.</p>
+           
+        </div>
+        <div class="hero-buttons">
+            <a href="#inquiry" class="btn-primary">Admission Now</a>
+            <a href="#course-cards" class="btn-secondary">View Program</a>
+            
+        </div>
+             
+        </div>
+    </header>
+
+    <main>
+        <div class="course-cards" id="course-cards">
+            <div class="title">Our Courses</div>
+            <div class="courses"> 
+                <div class="course-card">
+                    <h3>BS Software Engineering</h3>
+                    <p>Our BS Software Engineering program equips students with the skills and knowledge to design, develop, and maintain software applications. Students will learn programming languages, software development methodologies, and best practices in software engineering.</p>
+                    <img src="se.jpg" alt="BS Software Engineering">
+                </div>
+
+                <div class="course-card">
+                    <h3>BS Artificial Intelligence</h3>
+                    <p>The BS Artificial Intelligence program focuses on the development of intelligent systems and applications. Students will learn about machine learning, natural language processing, computer vision, and other AI techniques to solve real-world problems.</p>
+                    <img src="ai.jpg" alt="BS Artificial Intelligence">
+                </div>
+
+                <div class="course-card">
+                    <h3>BS Data Science</h3>
+                    <p>The BS Data Science program provides students with a strong foundation in statistical analysis, data engineering, and predictive modeling. Students will learn about machine learning, big data technologies, data visualization, and programming to prepare for data-driven careers across industries.</p>
+                    <img src="ds.jpeg" alt="BS Computer Science ">
+                </div>
+            </div>
+        </div>
+
+       <div class="faculty-members" id="faculty-members">
+         <div class="title">Our Faculty Members</div>
+
+         <div class="members">
+          <img src="dean.jpg" alt="Faculty Member 1" >
+          <p> DR Mehdi Hassan - Dean of Faculty Computing & AI </p>  
+         </div>
+         <div class="members">
+          <img src="hod.png" alt="Faculty Member 1" >
+          <p> Dr. Imran Ihsan - HOD of Creative Technologies Department</p>  
+         </div>
+         <div class="members">
+          <img src="advisor.jpg" alt="Faculty Member 1" >
+          <p> Ali Javed Pirzada - Advisor of Creative Technologies Department</p>  
+        </div>
+       </div>
+
+       <section class="inquiry" id="inquiry">
+    <h2 class="section-title">Admission Inquiry Form</h2>
+
+    <form class="inquiry-form" action="#" method="post">
+        <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile" name="mobile" placeholder="03XXXXXXXXX" pattern="03[0-9]{9}" title="11 digits starting with 03" required>
+        </div>
+
+        <div class="field">
+            <label for="program">Select Academic Program</label>
+            <select id="program" name="program" required>
+                <option value="">Choose a program</option>
+                <option>BS Data Science</option>
+                <option>BS Software Engineering</option>
+                <option>BS Artificial Intelligence</option>
+            </select>
+        </div>
+
+        <div class="field full">
+            <label for="message">Inquiry Description</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your inquiry here" required></textarea>
+        </div>
+
+        <button type="submit" class="full">Submit</button>
+    </form>
+</section>
+
+<footer class="footer">
+    <h3>Department of Creative Technologies</h3>
+    <p>Email: <a href="mailto:deptcreativetechnologies@au.edu.pk">deptcreativetechnologies@au.edu.pk</a></p>
+    <p>Phone: 0333 1234567</p>
+    <p>Address:Air University, Islamabad E9 Campus</p>
+    <p class="copyright">&copy; 2026 Department of Creative Technologies. All rights reserved.</p>
+</footer>
+
+    </main>
+    <script>
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+        if (!target) return;
+        e.preventDefault();
+
+        const start = window.scrollY;
+        const distance = target.getBoundingClientRect().top - 80; // navbar height
+        const duration = 1000; // milliseconds, higher = slower
+        let startTime = null;
+
+        function step(time) {
+            if (startTime === null) startTime = time;
+            const t = Math.min((time - startTime) / duration, 1);
+            const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            window.scrollTo(0, start + distance * ease);
+            if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    });
+});
+</script>
+</body>
+</html>
