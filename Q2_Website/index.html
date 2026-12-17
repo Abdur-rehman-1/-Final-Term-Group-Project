@@ -643,6 +643,36 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
         requestAnimationFrame(step);
     });
 });
+const form = document.querySelector(".inquiry-form");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const program = document.getElementById("program").value;
+    const message = document.getElementById("message").value.trim();
+
+    if (name === "") {
+        alert("Please enter your name");
+    }
+    else if (!email.includes("@") || !email.includes(".")) {
+        alert("Please enter a valid email");
+    }
+    else if (!/^03[0-9]{9}$/.test(mobile)) {
+        alert("Please enter a valid mobile number");
+    }
+    else if (program === "") {
+        alert("Please select a program");
+    }
+    else if (message === "") {
+        alert("Please enter your inquiry");
+    }
+    else {
+        alert("Form submitted successfully!");
+    }
+});
 </script>
 </body>
 </html>
