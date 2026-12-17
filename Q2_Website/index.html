@@ -622,27 +622,7 @@
 
     </main>
     <script>
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', e => {
-        const target = document.getElementById(link.getAttribute('href').slice(1));
-        if (!target) return;
-        e.preventDefault();
 
-        const start = window.scrollY;
-        const distance = target.getBoundingClientRect().top - 80; // navbar height
-        const duration = 1000; // milliseconds, higher = slower
-        let startTime = null;
-
-        function step(time) {
-            if (startTime === null) startTime = time;
-            const t = Math.min((time - startTime) / duration, 1);
-            const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-            window.scrollTo(0, start + distance * ease);
-            if (t < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-    });
-});
 const form = document.querySelector(".inquiry-form");
 
 form.addEventListener("submit", function(e) {
